@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="siteTitle">خليل للكمبيوتر | KHALIL PC Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --main-accent: #00f2ff;
+            --secondary-accent: #7000ff;
+            --dark-bg: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+            box-sizing: border-box;
+        }
+
+        .logo { font-size: 28px; font-weight: 900; color: var(--main-accent); }
+        .nav-container { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 25px; margin: 0; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: var(--main-accent); }
+
+        .lang-switch {
+            background: var(--glass-bg);
+            color: white;
+            border: 1px solid var(--main-accent);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo';
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&q=80&w=1470') center/cover;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 5rem; margin: 0; background: linear-gradient(to right, #fff, var(--main-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .hero p { font-size: 1.5rem; color: #ccc; margin-bottom: 30px; }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--main-accent), var(--secondary-accent));
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .section-container { padding: 100px 10%; }
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .pc-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .pc-card:hover { border-color: var(--main-accent); transform: translateY(-10px); }
+        .pc-card img { width: 100%; border-radius: 15px; margin-bottom: 20px; }
+
+        .tag { position: absolute; top: 20px; right: 20px; background: var(--main-accent); color: #000; padding: 5px 15px; font-size: 12px; font-weight: bold; border-radius: 5px; }
+
+        .sell-box {
+            background: rgba(255,255,255,0.02);
+            padding: 60px;
+            border-radius: 30px;
+            border: 1px solid var(--secondary-accent);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+        footer { text-align: center; padding: 50px; border-top: 1px solid #222; }
+    </style>
+</head>
+<body onload="AOS.init();">
+
+    <nav>
+        <div class="logo">KHALIL <span id="logoSub">PC</span></div>
+        <div class="nav-container">
+            <ul>
+                <li><a href="#" data-key="nav_home">الرئيسية</a></li>
+                <li><a href="#store" data-key="nav_store">المتجر</a></li>
+                <li><a href="#sell" data-key="nav_sell">بع قطعتك</a></li>
+            </ul>
+            <select class="lang-switch" onchange="changeLanguage(this.value)">
+                <option value="ar">العربية</option>
+                <option value="tr">Türkçe</option>
+            </select>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="floating" data-aos="zoom-in" data-key="hero_title">خليل للكمبيوتر</h1>
+        <p data-aos="fade-up" data-aos-delay="200" data-key="hero_desc">وجهتك الأولى لأقوى قطع الـ PC والحلول التقنية</p>
+        <a href="#store" class="btn-main" data-key="hero_btn">استعرض الوحوش التقنية</a>
+    </section>
+
+    <div class="section-container" id="store">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 50px;" data-key="store_title">قطع الهاردوير المختارة</h2>
+        <div class="grid-layout">
+            <div class="pc-card" data-aos="fade-up">
+                <span class="tag" data-key="tag_new">جديد</span>
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=400" alt="GPU">
+                <h3>RTX 4080 Super</h3>
+                <p data-key="card_gpu_desc">أداء خيالي في التتبع الشعاعي والذكاء الاصطناعي.</p>
+                <div style="font-size: 1.5rem; color: var(--main-accent); margin-bottom: 15px;">1200$</div>
+                <button class="btn-main" style="width: 100%;" data-key="buy_now">شراء الآن</button>
+            </div>
+            <div class="pc-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1591405351990-4726e331f141?auto=format&fit=crop&q=80&w=400" alt="CPU">
+                <h3>Ryzen 9 7950X</h3>
+                <p data-key="card_cpu_desc">ملك تعدد المهام وصناعة المحتوى والألعاب.</p>
+                <div style="font-size: 1.5rem; color: var(--main-accent); margin-bottom: 15px;">550$</div>
+                <button class="btn-main" style="width: 100%;" data-key="buy_now">شراء الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-container" id="sell">
+        <div class="sell-box" data-aos="flip-left">
+            <h2 style="color: var(--main-accent); text-align:center;" data-key="sell_title">هل تريد تحديث جهازك؟ بع قطعك القديمة لخليل</h2>
+            <p style="text-align:center;" data-key="sell_desc">نحن نشتري منك القطع بأسعار عادلة أو نستبدلها بجديد</p>
+            
+            <form action="https://formspree.io/f/maom60396@gmail.com" method="POST" style="max-width: 600px; margin: 40px auto;">
+                <label data-key="form_type">نوع القطعة</label>
+                <select name="Category">
+                    <option data-key="opt_cpu">معالج (CPU)</option>
+                    <option data-key="opt_gpu">كرت شاشة (GPU)</option>
+                    <option data-key="opt_mb">لوحة أم (Motherboard)</option>
+                </select>
+                <input type="text" name="Model" id="modelInput" placeholder="اسم الموديل وحالته" required>
+                <input type="number" name="Price" id="priceInput" placeholder="السعر المتوقع" required>
+                <input type="email" name="CustomerEmail" id="emailInput" placeholder="بريدك الإلكتروني للتواصل معك" required>
+                <textarea name="Details" rows="4" id="notesInput" placeholder="اكتب لنا تفاصيل إضافية..."></textarea>
+                <button type="submit" class="btn-main" style="width: 100%;" data-key="form_btn">إرسال تفاصيل القطعة</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p id="footerText">جميع الحقوق محفوظة © 2026 - خليل للكمبيوتر</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const translations = {
+            ar: {
+                nav_home: "الرئيسية", nav_store: "المتجر", nav_sell: "بع قطعتك",
+                hero_title: "خليل للكمبيوتر", hero_desc: "وجهتك الأولى لأقوى قطع الـ PC والحلول التقنية",
+                hero_btn: "استعرض الوحوش التقنية", store_title: "قطع الهاردوير المختارة",
+                tag_new: "جديد", card_gpu_desc: "أداء خيالي في التتبع الشعاعي والذكاء الاصطناعي.",
+                card_cpu_desc: "ملك تعدد المهام وصناعة المحتوى والألعاب.",
+                buy_now: "شراء الآن", sell_title: "هل تريد تحديث جهازك؟ بع قطعك القديمة لخليل",
+                sell_desc: "نحن نشتري منك القطع بأسعار عادلة أو نستبدلها بجديد",
+                form_type: "نوع القطعة", opt_cpu: "معالج (CPU)", opt_gpu: "كرت شاشة (GPU)",
+                opt_mb: "لوحة أم (Motherboard)", form_btn: "إرسال تفاصيل القطعة",
+                placeholder_model: "اسم الموديل وحالته", placeholder_price: "السعر المتوقع",
+                placeholder_email: "بريدك الإلكتروني للتواصل معك", placeholder_notes: "اكتب لنا تفاصيل إضافية...",
+                footer: "جميع الحقوق محفوظة © 2026 - خليل للكمبيوتر"
+            },
+            tr: {
+                nav_home: "Anasayfa", nav_store: "Mağaza", nav_sell: "Parçanı Sat",
+                hero_title: "KHALİL PC", hero_desc: "En güçlü PC parçaları ve teknoloji çözümleri için ilk adresiniz",
+                hero_btn: "Canavarları İncele", store_title: "Seçilmiş Donanım Parçaları",
+                tag_new: "Yeni", card_gpu_desc: "Işın izleme ve yapay zekada inanılmaz performans.",
+                card_cpu_desc: "Çoklu görev, içerik üretimi ve oyunun kralı.",
+                buy_now: "Satın Al", sell_title: "Eski parçalarınızı Khalil'e satın",
+                sell_desc: "Parçalarınızı uygun fiyatlarla alıyor veya yenisiyle takas ediyoruz",
+                form_type: "Parça Türü", opt_cpu: "İşlemci (CPU)", opt_gpu: "Ekran Kartı (GPU)",
+                opt_mb: "Anakart (Motherboard)", form_btn: "Detayları Gönder",
+                placeholder_model: "Model adı ve durumu", placeholder_price: "Beklenen fiyat",
+                placeholder_email: "İletişim için e-posta adresiniz", placeholder_notes: "Ek detayları buraya yazın...",
+                footer: "Tüm hakları saklıdır © 2026 - KHALIL PC"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const htmlTag = document.getElementById('mainHtml');
+            htmlTag.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            htmlTag.lang = lang;
+
+            document.querySelectorAll('[data-key]').forEach(el => {
+                el.innerText = translations[lang][el.getAttribute('data-key')];
+            });
+
+            document.getElementById('modelInput').placeholder = translations[lang].placeholder_model;
+            document.getElementById('priceInput').placeholder = translations[lang].placeholder_price;
+            document.getElementById('emailInput').placeholder = translations[lang].placeholder_email;
+            document.getElementById('notesInput').placeholder = translations[lang].placeholder_notes;
+            document.getElementById('footerText').innerText = translations[lang].footer;
+        }
+    </script>
+</body>
+</html>
